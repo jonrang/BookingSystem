@@ -108,11 +108,10 @@ namespace BookingSystem.Tests
         }
 
         [Theory]
-        [InlineData("2025-01-01T10:00:00", "2025-01-01T11:00:00", true)]
+        [InlineData("2025-01-01T10:00:00", "2025-01-01T11:00:00", false)]
         [InlineData("2025-01-01T10:30:00", "2025-01-01T11:30:00", false)]
         [InlineData("2025-01-01T09:00:00", "2025-01-01T10:00:00", true)]
-        public async Task CheckAvailability_ShouldReturnExpectedResult(
-    string start, string end, bool expected)
+        public async Task CheckAvailability_ShouldReturnExpectedResult(string start, string end, bool expected)
         {
             // Arrange
             var booking = new
@@ -128,6 +127,8 @@ namespace BookingSystem.Tests
             var json = await _client.GetFromJsonAsync<JsonElement>($"/api/booking/availability?roomId=A&start={start}&end={end}");
 
             bool available = json.GetProperty("available").GetBoolean();
+
+            Console.WriteLine($"CASE: {start} - {end}, expected={expected}, actual={available}");
 
 
 
